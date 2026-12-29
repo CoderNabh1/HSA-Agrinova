@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { About } from '@/components/About';
 import { ExportProcess } from '@/components/ExportProcess';
 import { Hero } from '@/components/Hero';
@@ -49,6 +50,7 @@ export default function App() {
           <Contact />
         </Suspense>
       </main>
+      <SpeedInsights />
     </div>
   );
 }

@@ -13,7 +13,8 @@ export function Navbar({ gateDone }: { gateDone: boolean }) {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
-      setHidden(y > 200 && y > lastY && !open);
+      // Lowered from 200 to 80 so it hides right after passing the 72px header height
+      setHidden(y > 80 && y > lastY && !open);
       lastY = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -44,8 +45,6 @@ export function Navbar({ gateDone }: { gateDone: boolean }) {
     };
   }, [open]);
 
-  // Solid dark chrome once past the hero — guarantees contrast on any
-  // section background; transparent chrome is only used over the hero.
   const solid = scrolled;
 
   const linkCls = (href: string) =>
@@ -59,17 +58,20 @@ export function Navbar({ gateDone }: { gateDone: boolean }) {
           : 'text-ivory-100/90 hover:text-ivory-50'
     }`;
 
+  // Determine vertical transform cleanly so classes never conflict
+  const getTransformCls = () => {
+    if (!gateDone) return '-translate-y-4 opacity-0';
+    if (hidden) return '-translate-y-full opacity-100';
+    return 'translate-y-0 opacity-100';
+  };
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,box-shadow] duration-500 ${
-          gateDone ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'
-        } ${
-          hidden
-            ? '-translate-y-full'
-            : solid
-              ? 'border-b border-[#2C221E]/10 bg-[#FAF8F5] shadow-sm'
-              : 'border-b border-transparent bg-bark-950/35'
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,box-shadow,opacity] duration-300 ${getTransformCls()} ${
+          solid
+            ? 'border-b border-[#2C221E]/10 bg-[#FAF8F5] shadow-sm'
+            : 'border-b border-transparent bg-bark-950/35'
         }`}
       >
         <nav
